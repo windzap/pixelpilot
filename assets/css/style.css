@@ -172,3 +172,4 @@ nav a[aria-current="page"]{color:var(--orange)}
 .post-date{font:400 12.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .post-card .more,.related-wrap .more{font:500 14px var(--mono);color:#c4421a;text-decoration:none}
 @media (max-width:760px){.post-list{grid-template-columns:1fr}}
+.post-body .post-fig{margin:32px auto;max-width:440px}.post-body .post-fig img{display:block;width:100%;height:auto;border:1px solid var(--line,#ddd7cb)}

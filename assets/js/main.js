@@ -44,6 +44,13 @@
 (function () {
   var FORM_ENDPOINT = "https://kampung-1.tail08d431.ts.net:8443/form";
   var TO = "hello@pixelpilot.my";
+  /* every call gives up after 40 s, so a button never stays stuck on "Scanning…" */
+  function post(url, opts) {
+    if (!window.AbortController) return fetch(url, opts);
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 40000);
+    opts.signal = c.signal;
+    return fetch(url, opts).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
   function val(f, n) { var el = f.elements[n]; return el ? el.value.trim() : ""; }
   /* Free scan step 2: we email a 6-digit code; the request only reaches us once it's typed in. */
   function askCode(f, id, email, thanks, say) {
@@ -66,7 +73,7 @@
       var code = inp.value.replace(/\D/g, "");
       if (code.length !== 6) { say("The code has 6 digits.", true); return; }
       ok.disabled = true;
-      fetch(FORM_ENDPOINT + "/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, code: code }) })
+      post(FORM_ENDPOINT + "/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, code: code }) })
         .then(function (r) {
           if (r.ok) { back(); f.reset(); say(thanks); return; }
           return r.json().catch(function () { return {}; }).then(function (j) {
@@ -95,7 +102,7 @@
         : "You're on the list. The next guide will reach your inbox.";
       if (FORM_ENDPOINT) {
         var btn = f.querySelector("button"); btn.disabled = true;
-        fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        post(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
           .then(function (r) {
             if (r.status === 429) { say("Too many tries. Please wait a few minutes, or email " + TO + ".", true); return; }
             if (!r.ok) throw 0;
@@ -178,7 +185,7 @@
       if (!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}/i.test(site)) { say("Please type your website, e.g. yourbusiness.com.my", true); return; }
       btn.disabled = true; var label = btn.textContent; btn.textContent = "Scanning…";
       say("Looking at your homepage. This takes about 10 seconds.");
-      fetch(FORM_ENDPOINT + "/scan", { method: "POST", headers: { "Content-Type": "application/json" },
+      post(FORM_ENDPOINT + "/scan", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ website: site, company_url: val(f, "company_url") }) })
         .then(function (r) {
           if (r.status === 429) throw "Please wait a minute before the next scan.";

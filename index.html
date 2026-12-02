@@ -182,9 +182,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
 <script>document.documentElement.classList.add("js")</script>
-<script src="assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -194,34 +194,110 @@
 </div></header>
 
 <main id="main">
-<div class="hero has-photo">
-  <svg class="step" style="top:0;right:0" width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 0H120V90H100V40H70V20H30Z" fill="#F05A2A"/></svg>
-  <div class="wrap"><div class="hero-text">
-    <span class="label">Digital marketing agency · Malaysia</span>
-    <h1 data-split>A clearer path to growing online.</h1>
-    <p class="fade">Websites, SEO, AI search and Google Ads for Malaysian SMEs, built around your business and improved together.</p>
-    <div class="btns fade"><a class="btn" href="#contact">Let's talk about your business</a><a class="btn line" href="/free-scan/">Get a free search scan</a></div>
-    <p class="note">Not sure where to start? We'll show you how your business appears on Google and in AI answers, free.</p>
-  </div><figure class="hero-photo"><img src="/assets/img/photos/home-hero-800.jpg" srcset="/assets/img/photos/home-hero-800.jpg 800w, /assets/img/photos/home-hero-1400.jpg 1400w" sizes="(max-width:860px) 100vw, 45vw" alt="Two colleagues reviewing work together on a laptop" width="600" height="800" fetchpriority="high" decoding="async"></figure></div>
+<div class="hero split-hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="label">SEO · AI search · Websites · Malaysian SMEs</span>
+      <h1 data-split>Build the foundation. Then grow.</h1>
+      <p class="fade">We help Malaysian SMEs get found on Google and in AI answers, starting with the basics and explaining every step. Free guides first. Help when you want it.</p>
+      <form class="lead-form fade" data-lead="scan" novalidate>
+        <label class="sr" for="hf-site">Your website</label>
+        <input id="hf-site" name="website" type="text" inputmode="url" placeholder="yourbusiness.com.my" required>
+        <label class="sr" for="hf-what">What you sell, and where</label>
+        <input id="hf-what" name="what" type="text" placeholder="What you sell, and where" required>
+        <label class="sr" for="hf-email">Email</label>
+        <input id="hf-email" name="email" type="email" placeholder="Your email" required>
+        <button class="btn" type="submit">Get my free scan</button>
+        <p class="form-note">A person checks every scan. Free, no obligation. <a href="/blog/">Or start with the guides →</a></p>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <aside class="scan-card fade" aria-label="Example of a free scan result">
+      <div class="sc-top"><span>Free scan · example</span><span>Dental clinic · Penang</span></div>
+      <div class="sc-big"><b>RM 630</b><span>a month of clicks going to competitors</span></div>
+      <table>
+        <tr><th>Search</th><th>You</th><th>Searches/mo</th></tr>
+        <tr><td>dental clinic penang</td><td class="bad">#14</td><td>880</td></tr>
+        <tr><td>klinik gigi penang</td><td class="bad">not found</td><td>390</td></tr>
+        <tr><td>槟城牙科</td><td class="bad">not found</td><td>170</td></tr>
+      </table>
+      <div class="sc-ai"><span>ChatGPT, asked for a dentist in Penang</span>Names 3 clinics. Not you.</div>
+      <ol class="sc-fix">
+        <li>Fix your Google Business Profile category</li>
+        <li>Add a Malay services page</li>
+        <li>Speed up the mobile booking page</li>
+      </ol>
+      <p class="sc-foot">Illustration with made-up numbers. Your scan uses your real data.</p>
+    </aside>
+  </div>
 </div>
+
+<section class="proof"><div class="wrap">
+  <div><b>Checked by a person</b><span>not just a tool printout</span></div>
+  <div><b>English, Malay &amp; Chinese</b><span>keyword research in all three</span></div>
+  <div><b>Free guides</b><span>use them yourself, no sign-up</span></div>
+  <div><b>No ranking promises</b><span>just honest work and real numbers</span></div>
+</div></section>
+
+<section id="learn"><div class="wrap">
+  <span class="label">Learn first, free</span>
+  <h2 data-split>What SME owners should know, in plain language.</h2>
+  <p class="sub">Practical guides you can use yourself, today. We publish what we test, including what didn't work.</p>
+  <div class="learn">
+    <a class="track" href="/blog/">
+      <span class="n">01 · Foundations</span>
+      <h3>Website, Google and your Business Profile</h3>
+      <p>The basics most businesses skip: being easy to find, easy to trust and easy to contact.</p>
+      <span class="reads">Google Business Profile setup · Free SEO analysis checklist</span>
+      <span class="more">Read the guides →</span>
+    </a>
+    <a class="track" href="/ai-search/">
+      <span class="n">02 · AI guidance</span>
+      <h3>ChatGPT, Gemini and Google's AI answers</h3>
+      <p>How AI tools decide which businesses to name, and what you can check about yours.</p>
+      <span class="reads">How AI search works for SMEs</span>
+      <span class="more">Learn about AI search →</span>
+    </a>
+    <div class="track soon">
+      <span class="n">03 · AI automation</span>
+      <h3>Save hours with simple automation</h3>
+      <p>Enquiry replies, follow-ups and weekly reports: what small teams can automate safely, and what to keep human.</p>
+      <span class="tag">First guide this month</span>
+    </div>
+    <div class="track soon">
+      <span class="n">04 · Trends to watch</span>
+      <h3>What's changing, and what to ignore</h3>
+      <p>A short monthly note on search, AI and ads changes that actually matter to Malaysian SMEs.</p>
+      <span class="tag">Monthly</span>
+    </div>
+  </div>
+  <form class="news-form" data-lead="newsletter" novalidate>
+    <div><b>One useful email a month.</b><span>New guides and the trends worth knowing. No spam, unsubscribe anytime.</span></div>
+    <label class="sr" for="nf-email">Email</label>
+    <input id="nf-email" name="email" type="email" placeholder="Your email" required>
+    <button class="btn" type="submit">Send me the guides</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
 
 <section id="about"><div class="wrap about">
   <div>
-    <span class="label">About PixelPilot</span>
-    <h2 data-split>A partner for your next stage of growth.</h2>
-    <p class="big">PixelPilot brings websites, search and marketing into a clearer plan for your business. We work alongside SMEs to understand what matters, build the right foundations and keep improving from what we learn.</p>
+    <span class="label">Why PixelPilot</span>
+    <h2 data-split>Help first. The rest follows.</h2>
+    <p class="big">Most small businesses don't need a bigger marketing budget. They need a solid foundation and someone to explain, in plain language, what's worth doing next. So we share what we know first, through free guides and scans, and help with the work when you want it.</p>
+    <p class="sign">Ken Wong, founder</p>
   </div>
   <div class="values">
-    <div><h3>Partnership</h3><p>We listen, share knowledge and work with your team.</p></div>
-    <div><h3>Clarity</h3><p>Plain language, visible priorities and the reason behind each action.</p></div>
-    <div><h3>Practicality</h3><p>Work shaped around realistic priorities, resources and next steps.</p></div>
-    <div><h3>Progress</h3><p>We review what happens, learn from the evidence and improve.</p></div>
+    <div><h3>Foundation first</h3><p>A clear website and a complete Google profile before anything clever.</p></div>
+    <div><h3>Share what we know</h3><p>Guides, checklists and AI tips you can use without hiring us.</p></div>
+    <div><h3>Plain language</h3><p>Every recommendation comes with the reason behind it.</p></div>
+    <div><h3>Real numbers</h3><p>We measure enquiries and customers, not vanity metrics.</p></div>
   </div>
 </div></section>
 
 <section id="services"><div class="wrap">
-  <span class="label">What we do</span>
-  <h2 data-split>Start with what your business needs.</h2>
+  <span class="label">When you want help</span>
+  <h2 data-split>We can do the work with you.</h2>
   <p class="sub">A clearer website. More relevant search visibility. Marketing that tells a consistent story. We work with SMEs across Malaysia, from Penang to KL, Selangor and Johor.</p>
   <div class="services">
     <div class="svc"><span class="n">01</span><h3>Websites</h3><p>Build a clearer digital home for your business. We bring website planning, design and content together so visitors can understand what you do and take the next step.</p></div>
@@ -251,8 +327,6 @@
     </div>
   </div>
 </div></section>
-
-<section class="photo-band"><div class="wrap"><figure><div class="photo-pair"><img src="/assets/img/photos/shop-owner-800.jpg" srcset="/assets/img/photos/shop-owner-800.jpg 800w, /assets/img/photos/shop-owner-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 50vw" alt="Smiling shop owner sitting in his shop" width="533" height="800" loading="lazy" decoding="async"><img src="/assets/img/photos/meeting-800.jpg" srcset="/assets/img/photos/meeting-800.jpg 800w, /assets/img/photos/meeting-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 50vw" alt="Business owner talking through a plan with an adviser" width="800" height="450" loading="lazy" decoding="async"></div><figcaption>Built for owners who would rather run the business than chase algorithms.</figcaption></figure></div></section>
 
 <section id="how"><div class="wrap">
   <span class="label">How we work</span>

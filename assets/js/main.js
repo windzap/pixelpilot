@@ -37,3 +37,42 @@
     }, 2200);
   });
 })();
+
+/* Lead forms (free scan + monthly guides email).
+   FORM_ENDPOINT: when set, details are POSTed there as JSON. Until then the form opens a ready-filled email,
+   so nothing typed is lost. */
+(function () {
+  var FORM_ENDPOINT = "";
+  var TO = "hello@pixelpilot.my";
+  function val(f, n) { var el = f.elements[n]; return el ? el.value.trim() : ""; }
+  document.querySelectorAll("form[data-lead]").forEach(function (f) {
+    var kind = f.getAttribute("data-lead"), msg = f.querySelector(".form-msg");
+    function say(t, bad) { if (msg) { msg.textContent = t; msg.classList.toggle("bad", !!bad); } }
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = val(f, "email");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please check your email address.", true); return; }
+      if (kind === "scan" && (!val(f, "website") || !val(f, "what"))) { say("Please add your website and what you sell.", true); return; }
+      var data = { kind: kind, website: val(f, "website"), what: val(f, "what"), competitors: val(f, "competitors"),
+                   email: email, page: location.pathname };
+      var thanks = kind === "scan"
+        ? "Thank you! We'll check your site by hand and email you within 2 working days."
+        : "You're on the list. The next guide will reach your inbox.";
+      if (FORM_ENDPOINT) {
+        var btn = f.querySelector("button"); btn.disabled = true;
+        fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { if (!r.ok) throw 0; f.reset(); say(thanks); })
+          .catch(function () { say("Sorry, that didn't send. Please email " + TO + ".", true); })
+          .then(function () { btn.disabled = false; });
+        return;
+      }
+      var subject = kind === "scan" ? "Free search scan" : "Monthly guides";
+      var body = kind === "scan"
+        ? "Website: " + data.website + "\nWhat we sell and where: " + data.what +
+          (data.competitors ? "\nCompetitors: " + data.competitors : "") + "\nEmail: " + email
+        : "Please add me to the monthly guides email: " + email;
+      location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      say("Your email app should open with everything filled in. Just press send. If nothing opens, email " + TO + ".");
+    });
+  });
+})();

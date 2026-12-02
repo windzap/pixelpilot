@@ -130,9 +130,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
 <script>document.documentElement.classList.add("js")</script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,7 +142,7 @@
 </div></header>
 
 <main id="main">
-<div class="hero sub-hero has-photo">
+<div class="hero sub-hero">
   <svg class="step" style="top:0;right:0" width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 0H120V90H100V40H70V20H30Z" fill="#F05A2A"/></svg>
   <div class="wrap"><div class="hero-text">
     <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Free scan</span></div>
@@ -150,7 +150,7 @@
     <h1 data-split>Free SEO audit: see where you stand on Google and AI.</h1>
     <p class="fade">Before you spend on SEO or ads, find out how customers see you today. We check your rankings, your AI answers and your website, then put a ringgit value on what you're missing.</p>
     <div class="btns fade"><a class="btn" href="#request">Request your free scan</a><a class="btn line" href="/seo/">About our SEO service</a></div>
-  </div><figure class="hero-photo"><img src="/assets/img/photos/scan-report-800.jpg" srcset="/assets/img/photos/scan-report-800.jpg 800w, /assets/img/photos/scan-report-1400.jpg 1400w" sizes="(max-width:860px) 100vw, 45vw" alt="Woman reading a report with charts on her laptop" width="800" height="448" fetchpriority="high" decoding="async"></figure></div>
+  </div></div>
 </div>
 
 <section class="scan"><div class="wrap">
@@ -196,8 +196,20 @@
       <li><b>What you sell and where:</b> your main services or products, and the areas you serve.</li>
       <li><b>Two or three competitors</b> you often lose customers to, if you know them.</li>
     </ol>
-    <p>Email them to us and we'll reply to confirm. There's no obligation: if you'd like help with the fixes afterwards, we can talk about that.</p>
-    <p><a class="btn" href="mailto:hello@pixelpilot.my?subject=Free%20search%20scan&amp;body=Website%3A%20%0ABusiness%20name%3A%20%0AWhat%20we%20sell%20and%20where%3A%20%0ACompetitors%20(optional)%3A%20">Request your free scan</a></p>
+    <p>Send them below and we'll email you within 2 working days. There's no obligation: if you'd like help with the fixes afterwards, we can talk about that.</p>
+    <form class="lead-form scan-form" data-lead="scan" novalidate>
+      <label class="sr" for="sf-site">Your website</label>
+      <input id="sf-site" name="website" type="text" inputmode="url" placeholder="yourbusiness.com.my" required>
+      <label class="sr" for="sf-what">What you sell, and where</label>
+      <input id="sf-what" name="what" type="text" placeholder="What you sell, and where" required>
+      <label class="sr" for="sf-comp">Competitors (optional)</label>
+      <input id="sf-comp" name="competitors" type="text" placeholder="2 or 3 competitors (optional)">
+      <label class="sr" for="sf-email">Email</label>
+      <input id="sf-email" name="email" type="email" placeholder="Your email" required>
+      <button class="btn" type="submit">Request my free scan</button>
+      <p class="form-note">Prefer email? Write to <a href="mailto:hello@pixelpilot.my?subject=Free%20search%20scan">hello@pixelpilot.my</a>.</p>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </div></section>
 

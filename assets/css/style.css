@@ -240,3 +240,4 @@ a.track:hover{transform:translateY(-3px)}
 .hero .sc-foot{font:400 11px/1.5 var(--mono);margin:16px 0 0;max-width:none}
 .hero .form-note{font-size:14.5px;margin:6px 0 0;max-width:none}
 .hero .form-msg{font-size:15px;margin:4px 0 0;max-width:none}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}

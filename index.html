@@ -182,9 +182,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
 <script>document.documentElement.classList.add("js")</script>
-<script src="/assets/js/main.js?v=3" defer></script>
+<script src="/assets/js/main.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -201,6 +201,7 @@
       <h1 data-split>Build the foundation. Then grow.</h1>
       <p class="fade">We help Malaysian SMEs get found on Google and in AI answers, starting with the basics and explaining every step. Free guides first. Help when you want it.</p>
       <form class="lead-form fade" data-lead="scan" novalidate>
+        <input class="hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="sr" for="hf-site">Your website</label>
         <input id="hf-site" name="website" type="text" inputmode="url" placeholder="yourbusiness.com.my" required>
         <label class="sr" for="hf-what">What you sell, and where</label>
@@ -272,6 +273,7 @@
     </div>
   </div>
   <form class="news-form" data-lead="newsletter" novalidate>
+    <input class="hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div><b>One useful email a month.</b><span>New guides and the trends worth knowing. No spam, unsubscribe anytime.</span></div>
     <label class="sr" for="nf-email">Email</label>
     <input id="nf-email" name="email" type="email" placeholder="Your email" required>

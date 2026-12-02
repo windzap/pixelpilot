@@ -42,7 +42,7 @@
    FORM_ENDPOINT: when set, details are POSTed there as JSON. Until then the form opens a ready-filled email,
    so nothing typed is lost. */
 (function () {
-  var FORM_ENDPOINT = "";
+  var FORM_ENDPOINT = "https://kampung-1.tail08d431.ts.net:8443/form";
   var TO = "hello@pixelpilot.my";
   function val(f, n) { var el = f.elements[n]; return el ? el.value.trim() : ""; }
   document.querySelectorAll("form[data-lead]").forEach(function (f) {
@@ -54,7 +54,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please check your email address.", true); return; }
       if (kind === "scan" && (!val(f, "website") || !val(f, "what"))) { say("Please add your website and what you sell.", true); return; }
       var data = { kind: kind, website: val(f, "website"), what: val(f, "what"), competitors: val(f, "competitors"),
-                   email: email, page: location.pathname };
+                   email: email, page: location.pathname, company_url: val(f, "company_url") };
       var thanks = kind === "scan"
         ? "Thank you! We'll check your site by hand and email you within 2 working days."
         : "You're on the list. The next guide will reach your inbox.";

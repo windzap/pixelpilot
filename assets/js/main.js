@@ -45,7 +45,42 @@
   var FORM_ENDPOINT = "https://kampung-1.tail08d431.ts.net:8443/form";
   var TO = "hello@pixelpilot.my";
   function val(f, n) { var el = f.elements[n]; return el ? el.value.trim() : ""; }
-  document.querySelectorAll("form[data-lead]").forEach(function (f) {
+  /* Free scan step 2: we email a 6-digit code; the request only reaches us once it's typed in. */
+  function askCode(f, id, email, thanks, say) {
+    var box = document.createElement("div");
+    box.className = "code-step";
+    box.innerHTML = '<p class="code-lead">We sent a 6-digit code to <b></b>. Type it here to confirm your free scan.</p>' +
+      '<div class="code-row"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code">' +
+      '<button type="button" class="btn">Confirm</button></div>' +
+      '<p class="code-help">No email? Check spam, or <a href="#" data-back>change your email</a>.</p>';
+    box.querySelector("b").textContent = email;
+    var fields = Array.prototype.filter.call(f.children, function (c) { return !c.classList.contains("form-msg"); });
+    fields.forEach(function (c) { c.hidden = true; });
+    f.insertBefore(box, f.querySelector(".form-msg"));
+    say("");
+    var inp = box.querySelector("input"), ok = box.querySelector("button");
+    inp.focus();
+    function back() { box.remove(); fields.forEach(function (c) { c.hidden = false; }); }
+    box.querySelector("[data-back]").addEventListener("click", function (e) { e.preventDefault(); back(); say(""); });
+    function send() {
+      var code = inp.value.replace(/\D/g, "");
+      if (code.length !== 6) { say("The code has 6 digits.", true); return; }
+      ok.disabled = true;
+      fetch(FORM_ENDPOINT + "/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, code: code }) })
+        .then(function (r) {
+          if (r.ok) { back(); f.reset(); say(thanks); return; }
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (r.status === 400) say("That code doesn't match. " + (j.left || "A few") + " tries left.", true);
+            else { back(); say(r.status === 410 ? "That code expired. Please send the form again." : "Too many wrong codes. Please send the form again.", true); }
+          });
+        })
+        .catch(function () { say("Sorry, that didn't send. Please email " + TO + ".", true); })
+        .then(function () { ok.disabled = false; });
+    }
+    ok.addEventListener("click", send);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); send(); } });
+  }
+  function bindLead(f) {
     var kind = f.getAttribute("data-lead"), msg = f.querySelector(".form-msg");
     function say(t, bad) { if (msg) { msg.textContent = t; msg.classList.toggle("bad", !!bad); } }
     f.addEventListener("submit", function (ev) {
@@ -61,7 +96,14 @@
       if (FORM_ENDPOINT) {
         var btn = f.querySelector("button"); btn.disabled = true;
         fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw 0; f.reset(); say(thanks); })
+          .then(function (r) {
+            if (r.status === 429) { say("Too many tries. Please wait a few minutes, or email " + TO + ".", true); return; }
+            if (!r.ok) throw 0;
+            return r.json().then(function (j) {
+              if (j.verify) { askCode(f, j.verify, email, thanks, say); return; }
+              f.reset(); say(thanks);
+            });
+          })
           .catch(function () { say("Sorry, that didn't send. Please email " + TO + ".", true); })
           .then(function () { btn.disabled = false; });
         return;
@@ -73,6 +115,82 @@
         : "Please add me to the monthly guides email: " + email;
       location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       say("Your email app should open with everything filled in. Just press send. If nothing opens, email " + TO + ".");
+    });
+  }
+  document.querySelectorAll("form[data-lead]").forEach(bindLead);
+
+  /* Instant scan: one homepage, ~10 seconds, shown right on the page. The full hand-checked scan is offered after. */
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function showResult(out, r, site) {
+    out.innerHTML = ""; out.hidden = false; out.classList.add("is-result");
+    out.setAttribute("aria-label", "Your instant scan result");
+    var top = el("div", "sc-top"); top.appendChild(el("span", "", "Instant scan · homepage")); top.appendChild(el("span", "", r.site)); out.appendChild(top);
+    var band = r.score >= 80 ? "good" : r.score >= 50 ? "mid" : "low";
+    var big = el("div", "sc-score " + band);
+    big.appendChild(el("b", "", String(r.score)));
+    big.appendChild(el("span", "", band === "good" ? "/100 · solid basics. The next gains are in content and AI answers."
+      : band === "mid" ? "/100 · a few basics are holding you back." : "/100 · the basics need work first. Good news: they're fixable."));
+    out.appendChild(big);
+    var pv = el("div", "sc-preview");
+    pv.appendChild(el("span", "sc-lbl", "How Google may show your homepage"));
+    pv.appendChild(el("i", "", r.preview.url));
+    pv.appendChild(el("b", r.preview.title_missing ? "miss" : "", r.preview.title_missing ? "(no page title: Google will make one up)" : r.preview.title));
+    pv.appendChild(el("p", r.preview.desc_missing ? "miss" : "", r.preview.desc_missing ? "(no description: Google picks random text from the page)" : r.preview.desc));
+    out.appendChild(pv);
+    var ul = el("ul", "sc-checks");
+    r.checks.slice().sort(function (a, b) { return a.ok - b.ok; }).forEach(function (c) {
+      var li = el("li", c.ok ? "ok" : "no"); li.appendChild(el("span", "", c.ok ? "✓" : "✗")); li.appendChild(document.createTextNode(c.label)); ul.appendChild(li);
+    });
+    out.appendChild(ul);
+    if (r.fixes.length) {
+      var ol = el("ol", "sc-fix");
+      r.fixes.slice(0, 3).forEach(function (x) { var li = el("li"); li.appendChild(el("b", "", x.what + " ")); li.appendChild(document.createTextNode(x.fix)); ol.appendChild(li); });
+      out.appendChild(ol);
+    }
+    out.appendChild(el("p", "sc-foot", "Not checked here: " + r.not_checked.join(" · ") + ". The full scan covers these, checked by a person."));
+    var full = out.getAttribute("data-full");
+    if (full) {                              /* free-scan page: full form is right below */
+      var f2 = document.querySelector(full + " ~ form[data-lead]");
+      if (f2 && f2.elements.website) f2.elements.website.value = site;
+      var go = el("a", "btn sc-go", "Get the full scan ↓"); go.href = full; out.appendChild(go);
+    } else {                                 /* homepage: ask right here */
+      var f = el("form", "lead-form mini-lead"); f.setAttribute("data-lead", "scan"); f.noValidate = true;
+      f.innerHTML = '<p class="mini-h">Want the full scan, checked by a person?</p>' +
+        '<input class="hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<input type="hidden" name="website">' +
+        '<input name="what" type="text" placeholder="What you sell, and where" aria-label="What you sell, and where" required>' +
+        '<input name="email" type="email" placeholder="Your email" aria-label="Email" required>' +
+        '<button class="btn" type="submit">Send me the full scan</button>' +
+        '<p class="form-msg" role="status" aria-live="polite"></p>';
+      f.elements.website.value = site;
+      out.appendChild(f); bindLead(f);
+    }
+    if (out.getBoundingClientRect().top > window.innerHeight * 0.6) out.scrollIntoView({ behavior: "smooth", block: "start" });
+    out.focus({ preventScroll: true });
+  }
+  document.querySelectorAll("form[data-instant]").forEach(function (f) {
+    var msg = f.querySelector(".form-msg"), btn = f.querySelector("button");
+    var out = f.parentNode.parentNode.querySelector("[data-instant-out]") || document.querySelector("[data-instant-out]");
+    function say(t, bad) { msg.textContent = t; msg.classList.toggle("bad", !!bad); }
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var site = val(f, "website");
+      if (!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}/i.test(site)) { say("Please type your website, e.g. yourbusiness.com.my", true); return; }
+      btn.disabled = true; var label = btn.textContent; btn.textContent = "Scanning…";
+      say("Looking at your homepage. This takes about 10 seconds.");
+      fetch(FORM_ENDPOINT + "/scan", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ website: site, company_url: val(f, "company_url") }) })
+        .then(function (r) {
+          if (r.status === 429) throw "Please wait a minute before the next scan.";
+          if (!r.ok) throw "The scanner is busy right now. Please try again in a few minutes.";
+          return r.json();
+        })
+        .then(function (r) {
+          if (!r.ok) { say(r.error, true); return; }
+          say(""); showResult(out, r, site);
+        })
+        .catch(function (e) { say(typeof e === "string" ? e : "Sorry, the scan didn't run. Please try again, or email " + TO + ".", true); })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
     });
   });
 })();

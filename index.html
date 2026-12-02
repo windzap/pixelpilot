@@ -182,9 +182,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -200,20 +200,16 @@
       <span class="label">SEO · AI search · Websites · Malaysian SMEs</span>
       <h1 data-split>Build the foundation. Then grow.</h1>
       <p class="fade">We help Malaysian SMEs get found on Google and in AI answers, starting with the basics and explaining every step. Free guides first. Help when you want it.</p>
-      <form class="lead-form fade" data-lead="scan" novalidate>
+      <form class="lead-form instant-form fade" data-instant novalidate>
         <input class="hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="sr" for="hf-site">Your website</label>
-        <input id="hf-site" name="website" type="text" inputmode="url" placeholder="yourbusiness.com.my" required>
-        <label class="sr" for="hf-what">What you sell, and where</label>
-        <input id="hf-what" name="what" type="text" placeholder="What you sell, and where" required>
-        <label class="sr" for="hf-email">Email</label>
-        <input id="hf-email" name="email" type="email" placeholder="Your email" required>
-        <button class="btn" type="submit">Get my free scan</button>
-        <p class="form-note">A person checks every scan. Free, no obligation. <a href="/blog/">Or start with the guides →</a></p>
+        <input id="hf-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com.my" required>
+        <button class="btn" type="submit">Scan my site</button>
+        <p class="form-note">Instant check of your homepage. Free, no email needed. <a href="/blog/">Or start with the guides →</a></p>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <aside class="scan-card fade" aria-label="Example of a free scan result">
+    <aside class="scan-card fade" aria-label="Example of a free scan result" data-instant-out tabindex="-1">
       <div class="sc-top"><span>Free scan · example</span><span>Dental clinic · Penang</span></div>
       <div class="sc-big"><b>RM 630</b><span>a month of clicks going to competitors</span></div>
       <table>

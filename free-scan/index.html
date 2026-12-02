@@ -130,9 +130,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<link rel="stylesheet" href="/assets/css/style.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -197,6 +197,17 @@
       <li><b>Two or three competitors</b> you often lose customers to, if you know them.</li>
     </ol>
     <p>Send them below and we'll email you within 2 working days. There's no obligation: if you'd like help with the fixes afterwards, we can talk about that.</p>
+    <h3>Try the instant check first</h3>
+    <p>Type your website and see your homepage's basics in about 10 seconds. No email needed.</p>
+    <form class="lead-form instant-form" data-instant novalidate>
+      <input class="hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr" for="if-site">Your website</label>
+      <input id="if-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com.my" required>
+      <button class="btn" type="submit">Scan my site</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="scan-card instant-out" data-instant-out data-full="#full-scan" tabindex="-1" hidden></div>
+    <h3 id="full-scan">Then ask for the full scan, checked by hand</h3>
     <form class="lead-form scan-form" data-lead="scan" novalidate>
       <input class="hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="sr" for="sf-site">Your website</label>

@@ -59,7 +59,7 @@
     box.innerHTML = '<p class="code-lead">We sent a 6-digit code to <b></b>. Type it here to confirm your free scan.</p>' +
       '<div class="code-row"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code">' +
       '<button type="button" class="btn">Confirm</button></div>' +
-      '<p class="code-help">No email? Check spam, or <a href="#" data-back>change your email</a>.</p>';
+      '<p class="code-help">It can take a minute. Not there? Check your Spam, Updates or Promotions tab, or <a href="#" data-back>change your email</a>.</p>';
     box.querySelector("b").textContent = email;
     var fields = Array.prototype.filter.call(f.children, function (c) { return !c.classList.contains("form-msg"); });
     fields.forEach(function (c) { c.hidden = true; });

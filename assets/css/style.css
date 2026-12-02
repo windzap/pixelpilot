@@ -282,3 +282,4 @@ a.track:hover{transform:translateY(-3px)}
 .mini-lead .form-msg{color:#9fe0b4}.mini-lead .form-msg.bad{color:#ff8a63}
 .scan-card .code-step,.scan-card .code-lead,.scan-card .code-help{color:#e9e4da}
 @media (max-width:640px){.sc-checks{columns:1}.sc-score b{font-size:52px}.mini-lead{grid-template-columns:1fr}.mini-lead button{grid-column:1}}
+.doc h3{font-size:18px;margin:24px 0 6px}

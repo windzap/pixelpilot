@@ -108,7 +108,10 @@
             if (!r.ok) throw 0;
             return r.json().then(function (j) {
               if (j.verify) { askCode(f, j.verify, email, thanks, say); return; }
-              f.reset(); say(thanks);
+              f.reset();
+              if (j.confirm) say("Almost there: we've emailed you a link. Click it to confirm (check Updates or Promotions if it's not in your inbox).");
+              else if (j.already) say("You're already on the list. The next guide will reach your inbox.");
+              else say(thanks);
             });
           })
           .catch(function () { say("Sorry, that didn't send. Please email " + TO + ".", true); })
